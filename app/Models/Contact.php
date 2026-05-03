@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Contact extends Model
 {
+    protected $table = 'contacts';
     use HasFactory;
 
     // Tambahkan baris ini untuk mengizinkan kolom diisi

@@ -4,6 +4,19 @@
 
 @section('content')
 
+{{-- Admin Login Button (top-right floating) --}}
+<a href="{{ route('admin.login') }}"
+   style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;
+          display:inline-flex;align-items:center;gap:0.45rem;
+          padding:0.55rem 1rem;background:rgba(9,12,18,0.85);
+          border:1px solid rgba(255,255,255,0.1);border-radius:999px;
+          font-size:0.72rem;font-family:'Syne',sans-serif;font-weight:700;
+          color:#7a8494;backdrop-filter:blur(10px);transition:all 0.25s ease;"
+   onmouseover="this.style.color='#f97316';this.style.borderColor='rgba(249,115,22,0.4)'"
+   onmouseout="this.style.color='#7a8494';this.style.borderColor='rgba(255,255,255,0.1)'">
+    <i class="fa-solid fa-lock" style="font-size:0.65rem"></i> Admin
+</a>
+
 <section class="hero-section">
     <div class="hero-container">
 

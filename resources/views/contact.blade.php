@@ -70,10 +70,9 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="email">
-                                Alamat Email
-                            </label>
+                            <label for="email">Alamat Email</label>
                             <input type="email" id="email" name="email" value="{{ old('email') }}"
+                                   placeholder="email@contoh.com" required>
                             @error('email')<span class="form-error">{{ $message }}</span>@enderror
                         </div>
 
@@ -82,6 +81,7 @@
                                 Subjek <span class="label-note">Opsional</span>
                             </label>
                             <input type="text" id="subject" name="subject" value="{{ old('subject') }}"
+                                   placeholder="Topik pesan Anda">
                         </div>
 
                         <div class="form-group">

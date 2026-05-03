@@ -4,11 +4,19 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Contact;
+use App\Models\Profile;
 
 class PortfolioController extends Controller
 {
     private function profileData(): array
     {
+        $p = Profile::first();
+
+        if ($p) {
+            return $p->toArray();
+        }
+
+        // Fallback jika DB belum di-seed
         return [
             'name'      => 'Nabillatun Nafista',
             'nickname'  => 'Nafista',
@@ -16,8 +24,9 @@ class PortfolioController extends Controller
             'location'  => 'Jawa Timur, Indonesia',
             'instagram' => 'https://www.instagram.com/_nnnfta/',
             'github'    => 'https://github.com/Nabillatunnafista',
-            'email'     => 'nbla nfst@email.com',
+            'email'     => 'nnafista@gmail.com',
             'photo'     => 'images/fista1.jpg',
+            'bio'       => '',
         ];
     }
 
@@ -48,7 +57,6 @@ class PortfolioController extends Controller
             'message' => 'required|string|min:10',
         ]);
 
-        // Simpan ke database
         Contact::create($validated);
 
         return redirect()->route('contact')
